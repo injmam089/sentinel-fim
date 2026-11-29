@@ -1,0 +1,64 @@
+{
+  "application": {
+    "name": "Sentinel FIM",
+    "version": "0.1.0"
+  },
+  "monitoring": {
+    "paths": [
+      "./watched"
+    ],
+    "recursive": true,
+    "follow_symlinks": false,
+    "periodic_scan_interval_seconds": 300,
+    "exclusions": {
+      "directories": [
+        ".git",
+        "__pycache__",
+        ".venv",
+        "venv",
+        "data",
+        "logs",
+        "reports",
+        "secrets"
+      ],
+      "extensions": [
+        ".tmp",
+        ".swp",
+        ".log"
+      ],
+      "patterns": [
+        "~$*",
+        "*.bak"
+      ]
+    }
+  },
+  "baseline": {
+    "file_path": "data/baseline.json",
+    "hmac_secret_env_var": "SENTINEL_FIM_HMAC_SECRET",
+    "hmac_secret_file": "secrets/hmac.key",
+    "verify_on_startup": true
+  },
+  "storage": {
+    "database_path": "data/sentinel_fim.db"
+  },
+  "alerts": {
+    "enabled": true,
+    "minimum_severity": "LOW",
+    "console_alerts": true
+  },
+  "reporting": {
+    "output_directory": "reports",
+    "formats": [
+      "json",
+      "csv",
+      "markdown"
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "file_path": "logs/sentinel_fim.log",
+    "max_bytes": 5242880,
+    "backup_count": 5,
+    "console": true
+  }
+}

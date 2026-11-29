@@ -1,0 +1,978 @@
+{
+  "report_schema_version": "1.0",
+  "generated_at": "2026-11-28T21:00:52.829671+00:00",
+  "generator": {
+    "application": "Sentinel FIM",
+    "version": "0.1.0"
+  },
+  "filters": {
+    "since": null,
+    "until": null,
+    "min_severity": null,
+    "event_types": [],
+    "limit": null,
+    "deduplicate": true,
+    "include_unchanged": false
+  },
+  "monitoring_period": {
+    "earliest_record": "2026-11-28T21:00:47.280758+00:00",
+    "latest_record": "2026-11-28T21:00:51.507280+00:00",
+    "monitored_roots": [
+      "/demo/sentinel-fim/watched"
+    ],
+    "total_monitoring_sessions": 1,
+    "total_detection_runs": 6
+  },
+  "summary": {
+    "total_alerts": 6,
+    "total_raw_events": 27,
+    "total_detection_runs": 6,
+    "total_monitoring_sessions": 1,
+    "total_baseline_audit_events": 5,
+    "severity_breakdown": {
+      "info": 0,
+      "low": 3,
+      "medium": 3,
+      "high": 0,
+      "critical": 0
+    },
+    "event_type_breakdown": {
+      "CREATED": 2,
+      "DELETED": 1,
+      "LIKELY_RENAMED": 1,
+      "MODIFIED": 2
+    },
+    "inconclusive_count": 0,
+    "monitoring_health_issues_count": 0,
+    "data_warnings_count": 0
+  },
+  "alerts": [
+    {
+      "alert_id": "alt-dc56bd359baf091e",
+      "event_id": "det-2bba09bfced0-00001",
+      "run_id": "det-2bba09bfced0",
+      "session_id": "mon-b243e853c62f",
+      "event_type": "MODIFIED",
+      "severity": "medium",
+      "primary_path": "app.conf",
+      "affected_paths": [
+        "app.conf"
+      ],
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "first_seen": "2026-11-28T21:00:47.758999+00:00",
+      "last_seen": "2026-11-28T21:00:51.376929+00:00",
+      "occurrence_count": 5,
+      "previous_hash": "f816a543835e4b679ceaf4b011bb82fcbc34a9aff1b917581d59e7ca51f05eed",
+      "current_hash": "8a8587a673dc4b9e5bb7041cc24704cb1685414552f70818c7f4e7da9a822f07",
+      "previous_size": 31,
+      "current_size": 26,
+      "explanation": "File 'app.conf' differs in SHA-256 fingerprint from the verified baseline (integrity drift observed; not proof of malicious activity).",
+      "recommended_actions": [
+        "Verify whether an authorized patch, configuration edit, or application update modified this file.",
+        "Compare current file provenance and change logs before approving a baseline update."
+      ],
+      "correlated_event_ids": [
+        "det-2bba09bfced0-00001",
+        "det-7ebedf3472d0-00001",
+        "det-ac0e3ba265e3-00001",
+        "det-05f602416874-00001",
+        "det-fd1d008959f7-00001"
+      ],
+      "source_kind": "detection_event",
+      "metadata": {
+        "absolute_path": "/demo/sentinel-fim/watched\\app.conf",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:47.366094+00:00",
+        "verification_status": "sha256_hash_mismatch"
+      }
+    },
+    {
+      "alert_id": "alt-4faf2816f1431a05",
+      "event_id": "det-2bba09bfced0-00002",
+      "run_id": "det-2bba09bfced0",
+      "session_id": "mon-b243e853c62f",
+      "event_type": "MODIFIED",
+      "severity": "medium",
+      "primary_path": "keep.txt",
+      "affected_paths": [
+        "keep.txt"
+      ],
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "first_seen": "2026-11-28T21:00:50.503971+00:00",
+      "last_seen": "2026-11-28T21:00:51.376929+00:00",
+      "occurrence_count": 3,
+      "previous_hash": "25f5c156927ae1e8d5356154caed4dab95e4f753c58bf27f7c3f2713e6fd79f5",
+      "current_hash": "03a2dc5ee6cc68ea2453824271dc13cade91b45212920d88f8d3bca43b113962",
+      "previous_size": 28,
+      "current_size": 32,
+      "explanation": "File 'keep.txt' differs in SHA-256 fingerprint from the verified baseline (integrity drift observed; not proof of malicious activity).",
+      "recommended_actions": [
+        "Verify whether an authorized patch, configuration edit, or application update modified this file.",
+        "Compare current file provenance and change logs before approving a baseline update."
+      ],
+      "correlated_event_ids": [
+        "det-2bba09bfced0-00002",
+        "det-7ebedf3472d0-00002",
+        "det-ac0e3ba265e3-00002"
+      ],
+      "source_kind": "detection_event",
+      "metadata": {
+        "absolute_path": "/demo/sentinel-fim/watched\\keep.txt",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:49.905171+00:00",
+        "verification_status": "sha256_hash_mismatch"
+      }
+    },
+    {
+      "alert_id": "alt-a2445969c8e6a616",
+      "event_id": "det-2bba09bfced0-00004",
+      "run_id": "det-2bba09bfced0",
+      "session_id": "mon-b243e853c62f",
+      "event_type": "DELETED",
+      "severity": "medium",
+      "primary_path": "obsolete.txt",
+      "affected_paths": [
+        "obsolete.txt"
+      ],
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "first_seen": "2026-11-28T21:00:47.758999+00:00",
+      "last_seen": "2026-11-28T21:00:51.376929+00:00",
+      "occurrence_count": 5,
+      "previous_hash": "1e7ae22e335c206974f56a58372f34a490804bf2580b4f67c72cf0a0188c498e",
+      "current_hash": null,
+      "previous_size": 32,
+      "current_size": null,
+      "explanation": "Previously baselined file 'obsolete.txt' is absent from a verified scan of its monitored root.",
+      "recommended_actions": [
+        "Confirm whether removal or rotation of this file was planned.",
+        "Check recent system maintenance or deployment logs before updating the baseline."
+      ],
+      "correlated_event_ids": [
+        "det-2bba09bfced0-00004",
+        "det-7ebedf3472d0-00004",
+        "det-ac0e3ba265e3-00004",
+        "det-05f602416874-00004",
+        "det-fd1d008959f7-00004"
+      ],
+      "source_kind": "detection_event",
+      "metadata": {
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "verification_status": "missing_from_verified_scan"
+      }
+    },
+    {
+      "alert_id": "alt-89db1c087384a110",
+      "event_id": "det-2bba09bfced0-00005",
+      "run_id": "det-2bba09bfced0",
+      "session_id": "mon-b243e853c62f",
+      "event_type": "CREATED",
+      "severity": "low",
+      "primary_path": "live_event.txt",
+      "affected_paths": [
+        "live_event.txt"
+      ],
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "first_seen": "2026-11-28T21:00:49.628002+00:00",
+      "last_seen": "2026-11-28T21:00:51.376929+00:00",
+      "occurrence_count": 4,
+      "previous_hash": null,
+      "current_hash": "861a8d17cd855744ee83ebbd85abdb6b52619ae3db528e00aedb8dc620f0682d",
+      "previous_size": null,
+      "current_size": 33,
+      "explanation": "New unbaselined file 'live_event.txt' was observed during verification.",
+      "recommended_actions": [
+        "Verify whether this file creation corresponds to an authorized deployment or user action.",
+        "If legitimate and expected, review and run 'baseline update --confirm' after validation."
+      ],
+      "correlated_event_ids": [
+        "det-2bba09bfced0-00005",
+        "det-7ebedf3472d0-00005",
+        "det-ac0e3ba265e3-00005",
+        "det-05f602416874-00005"
+      ],
+      "source_kind": "detection_event",
+      "metadata": {
+        "absolute_path": "/demo/sentinel-fim/watched\\live_event.txt",
+        "current_modified_iso": "2026-11-28T21:00:49.486690+00:00",
+        "verification_status": "unbaselined_file"
+      }
+    },
+    {
+      "alert_id": "alt-9aa29e0455f87379",
+      "event_id": "det-2bba09bfced0-00003",
+      "run_id": "det-2bba09bfced0",
+      "session_id": "mon-b243e853c62f",
+      "event_type": "LIKELY_RENAMED",
+      "severity": "low",
+      "primary_path": "moved_ok.txt",
+      "affected_paths": [
+        "rename_me.txt",
+        "moved_ok.txt"
+      ],
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "first_seen": "2026-11-28T21:00:47.758999+00:00",
+      "last_seen": "2026-11-28T21:00:51.376929+00:00",
+      "occurrence_count": 5,
+      "previous_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "current_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "previous_size": 59,
+      "current_size": 59,
+      "explanation": "File 'rename_me.txt' appears to have been moved or renamed to 'moved_ok.txt' based on a unique SHA-256 match.",
+      "recommended_actions": [
+        "Confirm with the system owner whether the file move or rename was authorized.",
+        "Update the baseline explicitly once the new path is confirmed."
+      ],
+      "correlated_event_ids": [
+        "det-2bba09bfced0-00003",
+        "det-7ebedf3472d0-00003",
+        "det-ac0e3ba265e3-00003",
+        "det-05f602416874-00003",
+        "det-fd1d008959f7-00003"
+      ],
+      "source_kind": "detection_event",
+      "metadata": {
+        "previous_root": "/demo/sentinel-fim/watched",
+        "current_root": "/demo/sentinel-fim/watched",
+        "absolute_path": "/demo/sentinel-fim/watched\\moved_ok.txt",
+        "mtime_matches": true,
+        "verification_status": "heuristic_unique_sha256_match"
+      }
+    },
+    {
+      "alert_id": "alt-a1aa5c852ae7bd2f",
+      "event_id": "det-2bba09bfced0-00006",
+      "run_id": "det-2bba09bfced0",
+      "session_id": "mon-b243e853c62f",
+      "event_type": "CREATED",
+      "severity": "low",
+      "primary_path": "new_script.py",
+      "affected_paths": [
+        "new_script.py"
+      ],
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "first_seen": "2026-11-28T21:00:47.758999+00:00",
+      "last_seen": "2026-11-28T21:00:51.376929+00:00",
+      "occurrence_count": 5,
+      "previous_hash": null,
+      "current_hash": "5acbbbde54749b74e9e360ef15bd895ba57a7160f335a86307960af3a1237e74",
+      "previous_size": null,
+      "current_size": 26,
+      "explanation": "New unbaselined file 'new_script.py' was observed during verification.",
+      "recommended_actions": [
+        "Verify whether this file creation corresponds to an authorized deployment or user action.",
+        "If legitimate and expected, review and run 'baseline update --confirm' after validation."
+      ],
+      "correlated_event_ids": [
+        "det-2bba09bfced0-00006",
+        "det-7ebedf3472d0-00006",
+        "det-ac0e3ba265e3-00006",
+        "det-05f602416874-00006",
+        "det-fd1d008959f7-00005"
+      ],
+      "source_kind": "detection_event",
+      "metadata": {
+        "absolute_path": "/demo/sentinel-fim/watched\\new_script.py",
+        "current_modified_iso": "2026-11-28T21:00:47.371169+00:00",
+        "verification_status": "unbaselined_file"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": 27,
+      "run_id": "det-2bba09bfced0",
+      "event_id": "det-2bba09bfced0-00006",
+      "event_type": "created",
+      "file_path": "new_script.py",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "5acbbbde54749b74e9e360ef15bd895ba57a7160f335a86307960af3a1237e74",
+      "previous_size": null,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\new_script.py",
+        "current_modified_iso": "2026-11-28T21:00:47.371169+00:00"
+      }
+    },
+    {
+      "id": 26,
+      "run_id": "det-2bba09bfced0",
+      "event_id": "det-2bba09bfced0-00005",
+      "event_type": "created",
+      "file_path": "live_event.txt",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "861a8d17cd855744ee83ebbd85abdb6b52619ae3db528e00aedb8dc620f0682d",
+      "previous_size": null,
+      "current_size": 33,
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\live_event.txt",
+        "current_modified_iso": "2026-11-28T21:00:49.486690+00:00"
+      }
+    },
+    {
+      "id": 25,
+      "run_id": "det-2bba09bfced0",
+      "event_id": "det-2bba09bfced0-00004",
+      "event_type": "deleted",
+      "file_path": "obsolete.txt",
+      "previous_path": null,
+      "previous_hash": "1e7ae22e335c206974f56a58372f34a490804bf2580b4f67c72cf0a0188c498e",
+      "current_hash": null,
+      "previous_size": 32,
+      "current_size": null,
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "severity": "medium",
+      "verification_status": "missing_from_verified_scan",
+      "details": {
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00"
+      }
+    },
+    {
+      "id": 24,
+      "run_id": "det-2bba09bfced0",
+      "event_id": "det-2bba09bfced0-00003",
+      "event_type": "likely_renamed",
+      "file_path": "moved_ok.txt",
+      "previous_path": "rename_me.txt",
+      "previous_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "current_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "previous_size": 59,
+      "current_size": 59,
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "severity": "low",
+      "verification_status": "heuristic_unique_sha256_match",
+      "details": {
+        "previous_root": "/demo/sentinel-fim/watched",
+        "current_root": "/demo/sentinel-fim/watched",
+        "absolute_path": "/demo/sentinel-fim/watched\\moved_ok.txt",
+        "mtime_matches": true
+      }
+    },
+    {
+      "id": 23,
+      "run_id": "det-2bba09bfced0",
+      "event_id": "det-2bba09bfced0-00002",
+      "event_type": "modified",
+      "file_path": "keep.txt",
+      "previous_path": null,
+      "previous_hash": "25f5c156927ae1e8d5356154caed4dab95e4f753c58bf27f7c3f2713e6fd79f5",
+      "current_hash": "03a2dc5ee6cc68ea2453824271dc13cade91b45212920d88f8d3bca43b113962",
+      "previous_size": 28,
+      "current_size": 32,
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\keep.txt",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:49.905171+00:00"
+      }
+    },
+    {
+      "id": 22,
+      "run_id": "det-2bba09bfced0",
+      "event_id": "det-2bba09bfced0-00001",
+      "event_type": "modified",
+      "file_path": "app.conf",
+      "previous_path": null,
+      "previous_hash": "f816a543835e4b679ceaf4b011bb82fcbc34a9aff1b917581d59e7ca51f05eed",
+      "current_hash": "8a8587a673dc4b9e5bb7041cc24704cb1685414552f70818c7f4e7da9a822f07",
+      "previous_size": 31,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\app.conf",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:47.366094+00:00"
+      }
+    },
+    {
+      "id": 21,
+      "run_id": "det-7ebedf3472d0",
+      "event_id": "det-7ebedf3472d0-00006",
+      "event_type": "created",
+      "file_path": "new_script.py",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "5acbbbde54749b74e9e360ef15bd895ba57a7160f335a86307960af3a1237e74",
+      "previous_size": null,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\new_script.py",
+        "current_modified_iso": "2026-11-28T21:00:47.371169+00:00"
+      }
+    },
+    {
+      "id": 20,
+      "run_id": "det-7ebedf3472d0",
+      "event_id": "det-7ebedf3472d0-00005",
+      "event_type": "created",
+      "file_path": "live_event.txt",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "861a8d17cd855744ee83ebbd85abdb6b52619ae3db528e00aedb8dc620f0682d",
+      "previous_size": null,
+      "current_size": 33,
+      "detection_timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\live_event.txt",
+        "current_modified_iso": "2026-11-28T21:00:49.486690+00:00"
+      }
+    },
+    {
+      "id": 19,
+      "run_id": "det-7ebedf3472d0",
+      "event_id": "det-7ebedf3472d0-00004",
+      "event_type": "deleted",
+      "file_path": "obsolete.txt",
+      "previous_path": null,
+      "previous_hash": "1e7ae22e335c206974f56a58372f34a490804bf2580b4f67c72cf0a0188c498e",
+      "current_hash": null,
+      "previous_size": 32,
+      "current_size": null,
+      "detection_timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "severity": "medium",
+      "verification_status": "missing_from_verified_scan",
+      "details": {
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00"
+      }
+    },
+    {
+      "id": 18,
+      "run_id": "det-7ebedf3472d0",
+      "event_id": "det-7ebedf3472d0-00003",
+      "event_type": "likely_renamed",
+      "file_path": "moved_ok.txt",
+      "previous_path": "rename_me.txt",
+      "previous_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "current_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "previous_size": 59,
+      "current_size": 59,
+      "detection_timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "severity": "low",
+      "verification_status": "heuristic_unique_sha256_match",
+      "details": {
+        "previous_root": "/demo/sentinel-fim/watched",
+        "current_root": "/demo/sentinel-fim/watched",
+        "absolute_path": "/demo/sentinel-fim/watched\\moved_ok.txt",
+        "mtime_matches": true
+      }
+    },
+    {
+      "id": 17,
+      "run_id": "det-7ebedf3472d0",
+      "event_id": "det-7ebedf3472d0-00002",
+      "event_type": "modified",
+      "file_path": "keep.txt",
+      "previous_path": null,
+      "previous_hash": "25f5c156927ae1e8d5356154caed4dab95e4f753c58bf27f7c3f2713e6fd79f5",
+      "current_hash": "03a2dc5ee6cc68ea2453824271dc13cade91b45212920d88f8d3bca43b113962",
+      "previous_size": 28,
+      "current_size": 32,
+      "detection_timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\keep.txt",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:49.905171+00:00"
+      }
+    },
+    {
+      "id": 16,
+      "run_id": "det-7ebedf3472d0",
+      "event_id": "det-7ebedf3472d0-00001",
+      "event_type": "modified",
+      "file_path": "app.conf",
+      "previous_path": null,
+      "previous_hash": "f816a543835e4b679ceaf4b011bb82fcbc34a9aff1b917581d59e7ca51f05eed",
+      "current_hash": "8a8587a673dc4b9e5bb7041cc24704cb1685414552f70818c7f4e7da9a822f07",
+      "previous_size": 31,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\app.conf",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:47.366094+00:00"
+      }
+    },
+    {
+      "id": 15,
+      "run_id": "det-ac0e3ba265e3",
+      "event_id": "det-ac0e3ba265e3-00006",
+      "event_type": "created",
+      "file_path": "new_script.py",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "5acbbbde54749b74e9e360ef15bd895ba57a7160f335a86307960af3a1237e74",
+      "previous_size": null,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\new_script.py",
+        "current_modified_iso": "2026-11-28T21:00:47.371169+00:00"
+      }
+    },
+    {
+      "id": 14,
+      "run_id": "det-ac0e3ba265e3",
+      "event_id": "det-ac0e3ba265e3-00005",
+      "event_type": "created",
+      "file_path": "live_event.txt",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "861a8d17cd855744ee83ebbd85abdb6b52619ae3db528e00aedb8dc620f0682d",
+      "previous_size": null,
+      "current_size": 33,
+      "detection_timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\live_event.txt",
+        "current_modified_iso": "2026-11-28T21:00:49.486690+00:00"
+      }
+    },
+    {
+      "id": 13,
+      "run_id": "det-ac0e3ba265e3",
+      "event_id": "det-ac0e3ba265e3-00004",
+      "event_type": "deleted",
+      "file_path": "obsolete.txt",
+      "previous_path": null,
+      "previous_hash": "1e7ae22e335c206974f56a58372f34a490804bf2580b4f67c72cf0a0188c498e",
+      "current_hash": null,
+      "previous_size": 32,
+      "current_size": null,
+      "detection_timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "severity": "medium",
+      "verification_status": "missing_from_verified_scan",
+      "details": {
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00"
+      }
+    },
+    {
+      "id": 12,
+      "run_id": "det-ac0e3ba265e3",
+      "event_id": "det-ac0e3ba265e3-00003",
+      "event_type": "likely_renamed",
+      "file_path": "moved_ok.txt",
+      "previous_path": "rename_me.txt",
+      "previous_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "current_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "previous_size": 59,
+      "current_size": 59,
+      "detection_timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "severity": "low",
+      "verification_status": "heuristic_unique_sha256_match",
+      "details": {
+        "previous_root": "/demo/sentinel-fim/watched",
+        "current_root": "/demo/sentinel-fim/watched",
+        "absolute_path": "/demo/sentinel-fim/watched\\moved_ok.txt",
+        "mtime_matches": true
+      }
+    },
+    {
+      "id": 11,
+      "run_id": "det-ac0e3ba265e3",
+      "event_id": "det-ac0e3ba265e3-00002",
+      "event_type": "modified",
+      "file_path": "keep.txt",
+      "previous_path": null,
+      "previous_hash": "25f5c156927ae1e8d5356154caed4dab95e4f753c58bf27f7c3f2713e6fd79f5",
+      "current_hash": "03a2dc5ee6cc68ea2453824271dc13cade91b45212920d88f8d3bca43b113962",
+      "previous_size": 28,
+      "current_size": 32,
+      "detection_timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\keep.txt",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:49.905171+00:00"
+      }
+    },
+    {
+      "id": 10,
+      "run_id": "det-ac0e3ba265e3",
+      "event_id": "det-ac0e3ba265e3-00001",
+      "event_type": "modified",
+      "file_path": "app.conf",
+      "previous_path": null,
+      "previous_hash": "f816a543835e4b679ceaf4b011bb82fcbc34a9aff1b917581d59e7ca51f05eed",
+      "current_hash": "8a8587a673dc4b9e5bb7041cc24704cb1685414552f70818c7f4e7da9a822f07",
+      "previous_size": 31,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\app.conf",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:47.366094+00:00"
+      }
+    },
+    {
+      "id": 9,
+      "run_id": "det-05f602416874",
+      "event_id": "det-05f602416874-00006",
+      "event_type": "created",
+      "file_path": "new_script.py",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "5acbbbde54749b74e9e360ef15bd895ba57a7160f335a86307960af3a1237e74",
+      "previous_size": null,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:49.628002+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\new_script.py",
+        "current_modified_iso": "2026-11-28T21:00:47.371169+00:00"
+      }
+    },
+    {
+      "id": 8,
+      "run_id": "det-05f602416874",
+      "event_id": "det-05f602416874-00005",
+      "event_type": "created",
+      "file_path": "live_event.txt",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "861a8d17cd855744ee83ebbd85abdb6b52619ae3db528e00aedb8dc620f0682d",
+      "previous_size": null,
+      "current_size": 33,
+      "detection_timestamp": "2026-11-28T21:00:49.628002+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\live_event.txt",
+        "current_modified_iso": "2026-11-28T21:00:49.486690+00:00"
+      }
+    },
+    {
+      "id": 7,
+      "run_id": "det-05f602416874",
+      "event_id": "det-05f602416874-00004",
+      "event_type": "deleted",
+      "file_path": "obsolete.txt",
+      "previous_path": null,
+      "previous_hash": "1e7ae22e335c206974f56a58372f34a490804bf2580b4f67c72cf0a0188c498e",
+      "current_hash": null,
+      "previous_size": 32,
+      "current_size": null,
+      "detection_timestamp": "2026-11-28T21:00:49.628002+00:00",
+      "severity": "medium",
+      "verification_status": "missing_from_verified_scan",
+      "details": {
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00"
+      }
+    },
+    {
+      "id": 6,
+      "run_id": "det-05f602416874",
+      "event_id": "det-05f602416874-00003",
+      "event_type": "likely_renamed",
+      "file_path": "moved_ok.txt",
+      "previous_path": "rename_me.txt",
+      "previous_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "current_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "previous_size": 59,
+      "current_size": 59,
+      "detection_timestamp": "2026-11-28T21:00:49.628002+00:00",
+      "severity": "low",
+      "verification_status": "heuristic_unique_sha256_match",
+      "details": {
+        "previous_root": "/demo/sentinel-fim/watched",
+        "current_root": "/demo/sentinel-fim/watched",
+        "absolute_path": "/demo/sentinel-fim/watched\\moved_ok.txt",
+        "mtime_matches": true
+      }
+    },
+    {
+      "id": 5,
+      "run_id": "det-05f602416874",
+      "event_id": "det-05f602416874-00001",
+      "event_type": "modified",
+      "file_path": "app.conf",
+      "previous_path": null,
+      "previous_hash": "f816a543835e4b679ceaf4b011bb82fcbc34a9aff1b917581d59e7ca51f05eed",
+      "current_hash": "8a8587a673dc4b9e5bb7041cc24704cb1685414552f70818c7f4e7da9a822f07",
+      "previous_size": 31,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:49.628002+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\app.conf",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:47.366094+00:00"
+      }
+    },
+    {
+      "id": 4,
+      "run_id": "det-fd1d008959f7",
+      "event_id": "det-fd1d008959f7-00005",
+      "event_type": "created",
+      "file_path": "new_script.py",
+      "previous_path": null,
+      "previous_hash": null,
+      "current_hash": "5acbbbde54749b74e9e360ef15bd895ba57a7160f335a86307960af3a1237e74",
+      "previous_size": null,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:47.758999+00:00",
+      "severity": "low",
+      "verification_status": "unbaselined_file",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\new_script.py",
+        "current_modified_iso": "2026-11-28T21:00:47.371169+00:00"
+      }
+    },
+    {
+      "id": 3,
+      "run_id": "det-fd1d008959f7",
+      "event_id": "det-fd1d008959f7-00004",
+      "event_type": "deleted",
+      "file_path": "obsolete.txt",
+      "previous_path": null,
+      "previous_hash": "1e7ae22e335c206974f56a58372f34a490804bf2580b4f67c72cf0a0188c498e",
+      "current_hash": null,
+      "previous_size": 32,
+      "current_size": null,
+      "detection_timestamp": "2026-11-28T21:00:47.758999+00:00",
+      "severity": "medium",
+      "verification_status": "missing_from_verified_scan",
+      "details": {
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00"
+      }
+    },
+    {
+      "id": 2,
+      "run_id": "det-fd1d008959f7",
+      "event_id": "det-fd1d008959f7-00003",
+      "event_type": "likely_renamed",
+      "file_path": "moved_ok.txt",
+      "previous_path": "rename_me.txt",
+      "previous_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "current_hash": "8a9dba48e6dd973041ce405d113ed13cacd206d52c41b2ec6e514835693d60e1",
+      "previous_size": 59,
+      "current_size": 59,
+      "detection_timestamp": "2026-11-28T21:00:47.758999+00:00",
+      "severity": "low",
+      "verification_status": "heuristic_unique_sha256_match",
+      "details": {
+        "previous_root": "/demo/sentinel-fim/watched",
+        "current_root": "/demo/sentinel-fim/watched",
+        "absolute_path": "/demo/sentinel-fim/watched\\moved_ok.txt",
+        "mtime_matches": true
+      }
+    },
+    {
+      "id": 1,
+      "run_id": "det-fd1d008959f7",
+      "event_id": "det-fd1d008959f7-00001",
+      "event_type": "modified",
+      "file_path": "app.conf",
+      "previous_path": null,
+      "previous_hash": "f816a543835e4b679ceaf4b011bb82fcbc34a9aff1b917581d59e7ca51f05eed",
+      "current_hash": "8a8587a673dc4b9e5bb7041cc24704cb1685414552f70818c7f4e7da9a822f07",
+      "previous_size": 31,
+      "current_size": 26,
+      "detection_timestamp": "2026-11-28T21:00:47.758999+00:00",
+      "severity": "medium",
+      "verification_status": "sha256_hash_mismatch",
+      "details": {
+        "absolute_path": "/demo/sentinel-fim/watched\\app.conf",
+        "previous_modified_iso": "2026-11-28T21:00:46.187172+00:00",
+        "current_modified_iso": "2026-11-28T21:00:47.366094+00:00"
+      }
+    }
+  ],
+  "detection_runs": [
+    {
+      "run_id": "det-2bba09bfced0",
+      "timestamp": "2026-11-28T21:00:51.376929+00:00",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "total_baseline_entries": 4,
+      "total_scanned_files": 5,
+      "unchanged_files": 0,
+      "modified_files": 2,
+      "deleted_files": 1,
+      "created_files": 2,
+      "likely_renamed_files": 1,
+      "ambiguous_rename_candidates": 0,
+      "inconclusive_files": 0,
+      "scan_errors": 0
+    },
+    {
+      "run_id": "det-7ebedf3472d0",
+      "timestamp": "2026-11-28T21:00:50.679516+00:00",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "total_baseline_entries": 4,
+      "total_scanned_files": 5,
+      "unchanged_files": 0,
+      "modified_files": 2,
+      "deleted_files": 1,
+      "created_files": 2,
+      "likely_renamed_files": 1,
+      "ambiguous_rename_candidates": 0,
+      "inconclusive_files": 0,
+      "scan_errors": 0
+    },
+    {
+      "run_id": "det-ac0e3ba265e3",
+      "timestamp": "2026-11-28T21:00:50.503971+00:00",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "total_baseline_entries": 4,
+      "total_scanned_files": 5,
+      "unchanged_files": 0,
+      "modified_files": 2,
+      "deleted_files": 1,
+      "created_files": 2,
+      "likely_renamed_files": 1,
+      "ambiguous_rename_candidates": 0,
+      "inconclusive_files": 0,
+      "scan_errors": 0
+    },
+    {
+      "run_id": "det-05f602416874",
+      "timestamp": "2026-11-28T21:00:49.628002+00:00",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "total_baseline_entries": 4,
+      "total_scanned_files": 5,
+      "unchanged_files": 1,
+      "modified_files": 1,
+      "deleted_files": 1,
+      "created_files": 2,
+      "likely_renamed_files": 1,
+      "ambiguous_rename_candidates": 0,
+      "inconclusive_files": 0,
+      "scan_errors": 0
+    },
+    {
+      "run_id": "det-fd1d008959f7",
+      "timestamp": "2026-11-28T21:00:47.758999+00:00",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "total_baseline_entries": 4,
+      "total_scanned_files": 4,
+      "unchanged_files": 1,
+      "modified_files": 1,
+      "deleted_files": 1,
+      "created_files": 1,
+      "likely_renamed_files": 1,
+      "ambiguous_rename_candidates": 0,
+      "inconclusive_files": 0,
+      "scan_errors": 0
+    },
+    {
+      "run_id": "det-f0e208cbbe2c",
+      "timestamp": "2026-11-28T21:00:47.280758+00:00",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "total_baseline_entries": 4,
+      "total_scanned_files": 4,
+      "unchanged_files": 4,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "created_files": 0,
+      "likely_renamed_files": 0,
+      "ambiguous_rename_candidates": 0,
+      "inconclusive_files": 0,
+      "scan_errors": 0
+    }
+  ],
+  "monitoring_sessions": [
+    {
+      "session_id": "mon-b243e853c62f",
+      "started_at": "2026-11-28T21:00:48.777568+00:00",
+      "stopped_at": "2026-11-28T21:00:51.507280+00:00",
+      "status": "stopped",
+      "monitored_roots": [
+        "/demo/sentinel-fim/watched"
+      ],
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "scan_interval_seconds": 0.8,
+      "debounce_seconds": 0.15,
+      "events_received": 3,
+      "events_processed": 3,
+      "events_dropped": 0,
+      "scheduled_scans_completed": 3,
+      "errors_count": 0
+    }
+  ],
+  "baseline_audit_events": [
+    {
+      "id": 5,
+      "timestamp": "2026-11-28T21:00:48.725684+00:00",
+      "event_type": "baseline_verified",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "status": "verified",
+      "details": "Verified baseline v1 (4 entries) via key file '/demo/sentinel-fim/secrets\\hmac.key'."
+    },
+    {
+      "id": 4,
+      "timestamp": "2026-11-28T21:00:47.688576+00:00",
+      "event_type": "baseline_verified",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "status": "verified",
+      "details": "Verified baseline v1 (4 entries) via key file '/demo/sentinel-fim/secrets\\hmac.key'."
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-11-28T21:00:47.216593+00:00",
+      "event_type": "baseline_verified",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "status": "verified",
+      "details": "Verified baseline v1 (4 entries) via key file '/demo/sentinel-fim/secrets\\hmac.key'."
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-11-28T21:00:46.860376+00:00",
+      "event_type": "baseline_verified",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "status": "verified",
+      "details": "Verified baseline v1 (4 entries) via key file '/demo/sentinel-fim/secrets\\hmac.key'."
+    },
+    {
+      "id": 1,
+      "timestamp": "2026-11-28T21:00:46.542484+00:00",
+      "event_type": "baseline_created",
+      "baseline_path": "/demo/sentinel-fim/data\\baseline.json",
+      "baseline_version": 1,
+      "status": "created",
+      "details": "Created baseline with 4 entries across 1 root(s) using key file '/demo/sentinel-fim/secrets\\hmac.key'."
+    }
+  ],
+  "warnings": [],
+  "limitations": [
+    "Integrity alerts indicate observed filesystem or verification state changes and do not by themselves prove malicious intent or intrusion.",
+    "Report generation is strictly read-only with respect to baselines and historical detection records.",
+    "Local SQLite records and HMAC guarantees remain subject to host privilege boundaries."
+  ]
+}

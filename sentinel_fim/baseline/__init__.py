@@ -1,0 +1,41 @@
+"""Baseline management package for Sentinel FIM (Phase 3)."""
+
+from sentinel_fim.baseline.manager import (
+    BASELINE_SCHEMA_VERSION,
+    SUPPORTED_HASH_ALGORITHMS,
+    SUPPORTED_SCHEMA_VERSIONS,
+    BaselineDocument,
+    BaselineEntry,
+    BaselineError,
+    BaselineExistsError,
+    BaselineHistoryEntry,
+    BaselineManager,
+    BaselineNotFoundError,
+    BaselineValidationError,
+    BaselineVerificationError,
+    BaselineVerificationResult,
+    BaselineVerificationStatus,
+    ConfirmationRequiredError,
+    IncompleteScanError,
+    validate_and_parse_baseline,
+)
+
+__all__ = [
+    "BASELINE_SCHEMA_VERSION",
+    "BaselineDocument",
+    "BaselineEntry",
+    "BaselineError",
+    "BaselineExistsError",
+    "BaselineHistoryEntry",
+    "BaselineManager",
+    "BaselineNotFoundError",
+    "BaselineValidationError",
+    "BaselineVerificationError",
+    "BaselineVerificationResult",
+    "BaselineVerificationStatus",
+    "ConfirmationRequiredError",
+    "IncompleteScanError",
+    "SUPPORTED_HASH_ALGORITHMS",
+    "SUPPORTED_SCHEMA_VERSIONS",
+    "validate_and_parse_baseline",
+]

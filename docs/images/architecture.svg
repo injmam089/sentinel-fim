@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1168" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="1168" height="64" rx="12" fill="#0f172a"/>
+  <rect x="16" y="56" width="1168" height="24" fill="#0f172a"/>
+  <text x="40" y="47" fill="#f8fafc" font-size="21" font-weight="700">Sentinel FIM — System Architecture &amp; Verified Data Flow</text>
+  <text x="40" y="67" fill="#94a3b8" font-size="12">Python 3.11+ | SHA-256 Fingerprinting | HMAC-SHA-256 Authenticated Baselines | Watchdog Real-Time + Scheduled Scans | SQLite + JSON/CSV/Markdown Reports</text>
+
+  <!-- Row 1: Operator / CLI / Config -->
+  <rect x="40" y="104" width="250" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="165" y="128" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">CLI Interface (argparse)</text>
+  <text x="165" y="147" text-anchor="middle" fill="#1e40af" font-size="11.5">main.py | sentinel_fim/cli.py</text>
+  <text x="165" y="165" text-anchor="middle" fill="#334155" font-size="11">status | hash | baseline | scan | monitor | report</text>
+  <text x="165" y="180" text-anchor="middle" fill="#475569" font-size="10.5">Bounds checks &amp; sanitized logging</text>
+
+  <rect x="335" y="104" width="280" height="84" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="475" y="128" text-anchor="middle" fill="#14532d" font-size="14" font-weight="700">Configuration &amp; Validation</text>
+  <text x="475" y="147" text-anchor="middle" fill="#166534" font-size="11.5">sentinel_fim/core/config.py</text>
+  <text x="475" y="165" text-anchor="middle" fill="#334155" font-size="11">1 MiB cap, strict bool/str, finite bounds</text>
+  <text x="475" y="180" text-anchor="middle" fill="#475569" font-size="10.5">ExclusionRules &amp; severity thresholds</text>
+
+  <rect x="665" y="104" width="490" height="84" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="910" y="128" text-anchor="middle" fill="#7f1d1d" font-size="14" font-weight="700">External Secret Trust Anchor (Separate from Baseline)</text>
+  <text x="910" y="147" text-anchor="middle" fill="#991b1b" font-size="11.5">SENTINEL_FIM_HMAC_SECRET env var OR secrets/hmac.key (256-bit via secrets.token_hex)</text>
+  <text x="910" y="165" text-anchor="middle" fill="#334155" font-size="11">Validated (&gt;= 16 bytes, &gt;= 4 distinct bytes, &lt;= 4 KiB, symlink refused)</text>
+  <text x="910" y="180" text-anchor="middle" fill="#b91c1c" font-size="10.5">Never stored in baselines, logs, SQLite DB, or exported reports</text>
+
+  <!-- Row 2: Filesystem Target + Hashing + Scanner -->
+  <rect x="40" y="232" width="240" height="106" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="160" y="256" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Monitored Filesystem</text>
+  <text x="160" y="276" text-anchor="middle" fill="#334155" font-size="11">Configured Roots &amp; Files</text>
+  <text x="160" y="294" text-anchor="middle" fill="#475569" font-size="10.5">Read-only access (never modified)</text>
+  <text x="160" y="311" text-anchor="middle" fill="#475569" font-size="10.5">Symlinks/junctions skipped by default</text>
+  <text x="160" y="327" text-anchor="middle" fill="#475569" font-size="10.5">(follow_symlinks: false)</text>
+
+  <rect x="330" y="232" width="265" height="106" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="462" y="256" text-anchor="middle" fill="#312e81" font-size="14" font-weight="700">Directory Scanner</text>
+  <text x="462" y="275" text-anchor="middle" fill="#3730a3" font-size="11.5">sentinel_fim/core/scanner.py</text>
+  <text x="462" y="293" text-anchor="middle" fill="#334155" font-size="11">Iterative walk, multi-root deduplication</text>
+  <text x="462" y="310" text-anchor="middle" fill="#475569" font-size="10.5">allowed_boundaries &amp; reparse-tag checks</text>
+  <text x="462" y="326" text-anchor="middle" fill="#475569" font-size="10.5">ScanResult + ScanError preservation</text>
+
+  <rect x="330" y="364" width="265" height="96" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="462" y="388" text-anchor="middle" fill="#312e81" font-size="14" font-weight="700">Cryptographic Hashing Engine</text>
+  <text x="462" y="407" text-anchor="middle" fill="#3730a3" font-size="11.5">sentinel_fim/crypto/hasher.py</text>
+  <text x="462" y="425" text-anchor="middle" fill="#334155" font-size="11">Chunked SHA-256 (64 KiB .. 16 MiB cap)</text>
+  <text x="462" y="442" text-anchor="middle" fill="#475569" font-size="10.5">O_NOFOLLOW + fstat TOCTOU verification</text>
+  <text x="462" y="456" text-anchor="middle" fill="#475569" font-size="10.5">HashStatus.CHANGED_DURING_HASH</text>
+
+  <!-- Row 2/3 Right: Monitoring & Scheduler -->
+  <rect x="40" y="364" width="240" height="106" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="160" y="388" text-anchor="middle" fill="#78350f" font-size="14" font-weight="700">Watchdog Monitoring Engine</text>
+  <text x="160" y="406" text-anchor="middle" fill="#92400e" font-size="11">watcher.py + processor.py + controller.py</text>
+  <text x="160" y="424" text-anchor="middle" fill="#334155" font-size="11">WindowsApiObserver / InotifyObserver</text>
+  <text x="160" y="441" text-anchor="middle" fill="#475569" font-size="10.5">Bounded queue + debounce + overflow rescan</text>
+  <text x="160" y="458" text-anchor="middle" fill="#b45309" font-size="10.5">Triggers verification only (no auto-trust)</text>
+
+  <rect x="40" y="496" width="240" height="84" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="160" y="520" text-anchor="middle" fill="#78350f" font-size="14" font-weight="700">Scheduled Scanner</text>
+  <text x="160" y="538" text-anchor="middle" fill="#92400e" font-size="11">sentinel_fim/monitoring/scheduler.py</text>
+  <text x="160" y="556" text-anchor="middle" fill="#334155" font-size="11">Periodic full-tree scans (non-overlapping)</text>
+  <text x="160" y="572" text-anchor="middle" fill="#475569" font-size="10.5">Shared RLock with EventProcessor</text>
+
+  <!-- Center Right: Baseline Manager & Change Detection -->
+  <rect x="655" y="232" width="500" height="106" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="905" y="256" text-anchor="middle" fill="#78350f" font-size="14" font-weight="700">Signed Baseline Manager &amp; Integrity Verifier</text>
+  <text x="905" y="275" text-anchor="middle" fill="#92400e" font-size="11.5">baseline/manager.py + security/baseline_integrity.py</text>
+  <text x="905" y="294" text-anchor="middle" fill="#334155" font-size="11">HMAC-SHA-256 (hmac.compare_digest) verified BEFORE JSON parse</text>
+  <text x="905" y="311" text-anchor="middle" fill="#475569" font-size="10.5">Atomic dual writes (.json + .sig) | Traversal/size/symlink checks</text>
+  <text x="905" y="327" text-anchor="middle" fill="#475569" font-size="10.5">Explicit --confirm required for updates (archives prior backup)</text>
+
+  <rect x="655" y="364" width="500" height="106" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="905" y="388" text-anchor="middle" fill="#164e63" font-size="14" font-weight="700">Change Detection Engine</text>
+  <text x="905" y="407" text-anchor="middle" fill="#155e75" font-size="11.5">sentinel_fim/detection/engine.py</text>
+  <text x="905" y="426" text-anchor="middle" fill="#334155" font-size="11">Requires verified baseline (refuses tampered/missing baselines)</text>
+  <text x="905" y="443" text-anchor="middle" fill="#475569" font-size="10.5">Classifies: UNCHANGED | MODIFIED | DELETED | CREATED</text>
+  <text x="905" y="460" text-anchor="middle" fill="#475569" font-size="10.5">LIKELY_RENAMED | RENAME_CANDIDATE | INCONCLUSIVE (false-delete guard)</text>
+
+  <!-- Bottom Row: SQLite + Alerts + Reporting -->
+  <rect x="330" y="512" width="265" height="104" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="462" y="536" text-anchor="middle" fill="#4c1d95" font-size="14" font-weight="700">SQLite Storage (Schema v2)</text>
+  <text x="462" y="555" text-anchor="middle" fill="#5b21b6" font-size="11.5">storage/events.py + storage/audit.py</text>
+  <text x="462" y="573" text-anchor="middle" fill="#334155" font-size="11">detection_runs, detection_events, alerts</text>
+  <text x="462" y="590" text-anchor="middle" fill="#475569" font-size="10.5">monitoring_sessions/activity, baseline_audit_log</text>
+  <text x="462" y="606" text-anchor="middle" fill="#475569" font-size="10.5">WAL mode, quick_check, ?mode=ro URI reads</text>
+
+  <rect x="655" y="512" width="235" height="104" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="772" y="536" text-anchor="middle" fill="#881337" font-size="14" font-weight="700">Alert Engine</text>
+  <text x="772" y="555" text-anchor="middle" fill="#9f1239" font-size="11.5">sentinel_fim/alerts/engine.py</text>
+  <text x="772" y="573" text-anchor="middle" fill="#334155" font-size="11">5-tier severity (INFO..CRITICAL)</text>
+  <text x="772" y="590" text-anchor="middle" fill="#475569" font-size="10.5">run_id -&gt; session_id correlation</text>
+  <text x="772" y="606" text-anchor="middle" fill="#475569" font-size="10.5">Deduplication &amp; secret redaction</text>
+
+  <rect x="920" y="512" width="235" height="104" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="1037" y="536" text-anchor="middle" fill="#134e4a" font-size="14" font-weight="700">Reporting &amp; Safe Export</text>
+  <text x="1037" y="555" text-anchor="middle" fill="#115e59" font-size="11.5">reporting/generator.py</text>
+  <text x="1037" y="573" text-anchor="middle" fill="#334155" font-size="11">JSON | CSV | Markdown renderers</text>
+  <text x="1037" y="590" text-anchor="middle" fill="#475569" font-size="10.5">CSV formula &amp; Markdown sanitization</text>
+  <text x="1037" y="606" text-anchor="middle" fill="#475569" font-size="10.5">Protected-asset &amp; symlink refusal</text>
+
+  <!-- Logging Footer Box -->
+  <rect x="40" y="646" width="1115" height="66" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="60" y="672" fill="#0f172a" font-size="13" font-weight="700">Cross-Cutting Defensive Safeguards (logging_config.py + Security Hardening)</text>
+  <text x="60" y="693" fill="#334155" font-size="11.5">LogSanitizingFormatter strips ANSI escapes &amp; newlines | Parameterized SQLite bindings | Read-only baseline/report guarantees | Local host privilege boundaries documented</text>
+
+  <!-- Arrows -->
+  <line x1="290" y1="146" x2="335" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="165" y1="188" x2="165" y2="232" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="475" y1="188" x2="475" y2="232" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="910" y1="188" x2="910" y2="232" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Filesystem <-> Scanner / Watcher -->
+  <line x1="280" y1="285" x2="330" y2="285" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="160" y1="338" x2="160" y2="364" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="462" y1="338" x2="462" y2="364" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Watcher & Scheduler -> Scanner / Detection -->
+  <line x1="280" y1="417" x2="330" y2="305" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <line x1="280" y1="538" x2="330" y2="315" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+  <!-- Scanner -> Baseline & Detection -->
+  <line x1="595" y1="285" x2="655" y2="285" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="595" y1="315" x2="655" y2="410" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Baseline -> Detection (Verified Load) -->
+  <line x1="905" y1="338" x2="905" y2="364" stroke="#15803d" stroke-width="2.0" marker-end="url(#arrow-green)"/>
+
+  <!-- Detection & Baseline -> SQLite -->
+  <line x1="720" y1="470" x2="540" y2="512" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="655" y1="310" x2="595" y2="530" stroke="#334155" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- SQLite -> Alert Engine -> Reporting -->
+  <line x1="595" y1="564" x2="655" y2="564" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="890" y1="564" x2="920" y2="564" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

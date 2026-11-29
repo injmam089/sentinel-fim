@@ -1,0 +1,9 @@
+# Sentinel FIM — Third-Party Dependencies
+# Standard library modules used by the architecture (hashlib, hmac, pathlib,
+# os, sqlite3, json, csv, logging, argparse) do not require installation.
+
+# Phase 5: Real-time filesystem event monitoring
+watchdog>=4.0.0
+
+# Phase 1+: Automated unit and integration testing
+pytest>=8.0.0

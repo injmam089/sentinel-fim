@@ -1,0 +1,43 @@
+"""Security hardening and baseline integrity protection for Sentinel FIM."""
+
+from sentinel_fim.security.baseline_integrity import (
+    DEFAULT_ENV_VAR,
+    HMAC_ALGORITHM,
+    MIN_SECRET_LENGTH,
+    BaselineIntegrityError,
+    KeyExistsError,
+    KeyUnavailableError,
+    SecretResolution,
+    SignatureCheckResult,
+    SignatureVerificationStatus,
+    atomic_write_bytes,
+    compute_hmac_sha256,
+    generate_hmac_secret_file,
+    parse_signature_document,
+    resolve_hmac_secret,
+    serialize_signature_document,
+    signature_path_for,
+    verify_baseline_signature,
+    verify_hmac_bytes,
+)
+
+__all__ = [
+    "BaselineIntegrityError",
+    "DEFAULT_ENV_VAR",
+    "HMAC_ALGORITHM",
+    "KeyExistsError",
+    "KeyUnavailableError",
+    "MIN_SECRET_LENGTH",
+    "SecretResolution",
+    "SignatureCheckResult",
+    "SignatureVerificationStatus",
+    "atomic_write_bytes",
+    "compute_hmac_sha256",
+    "generate_hmac_secret_file",
+    "parse_signature_document",
+    "resolve_hmac_secret",
+    "serialize_signature_document",
+    "signature_path_for",
+    "verify_baseline_signature",
+    "verify_hmac_bytes",
+]
