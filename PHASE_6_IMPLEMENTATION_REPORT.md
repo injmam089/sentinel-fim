@@ -112,7 +112,7 @@ Executed in an isolated temporary directory (`sentinel_p6_demo_*`, cleaned up af
 1. **Report Scope Limited to Persisted SQLite Data:** Excluded paths or transient events missed before Watchdog startup / between scans are only visible when captured by `scan` or `monitor`.
 2. **External Notification Channels Deferred:** Per Phase 6 boundaries, email/SMS/webhook delivery is not implemented.
 3. **Git Repository Not Initialized:** `.git` is absent; no Git commits, branches, or tags were created or modified.
-4. **Remaining Phases:** Phase 7 (Security Hardening & Extended Cross-Platform/Edge Testing) and Phase 8 (Final Audit, CI, Architecture Diagram, README & Sample Reports) remain pending user approval.
+4. **Remaining Phases:** Phase 7 (Security Hardening & Extended Cross-Platform/Edge Testing) and Phase 8 (Final Audit, CI, Architecture Diagram, README & Sample Reports) remain pending user approval...
 
 ---
 
