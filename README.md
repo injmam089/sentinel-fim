@@ -318,4 +318,4 @@ Full tree and module mappings live in [docs/PROJECT_STRUCTURE.md](docs/PROJECT_S
 
 - **Project:** Sentinel FIM — File Integrity Monitoring & Tamper Detection System (`v0.1.0`)
 - **Workspace Path:** `D:\SENTINEL FIM`
-- **Repository Status:** Local workspace project (`.git` not yet initialized; see [FINAL_RELEASE_READINESS_REPORT.md](FINAL_RELEASE_READINESS_REPORT.md) before publishing).
+- **Repository Status:** Local workspace project (`.git` not yet initialized; see [FINAL_RELEASE_READINESS_REPORT.md](FINAL_RELEASE_READINESS_REPORT.md) before publishing)..
